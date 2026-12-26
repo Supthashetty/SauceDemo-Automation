@@ -18,7 +18,12 @@ logger = get_logger()
 
 @pytest.fixture
 def driver():
-    browser = webdriver.Firefox()
+    options = webdriver.FirefoxOptions()
+
+    if os.getenv("CI") == "true":
+        options.add_argument("--headless")
+
+    browser = webdriver.Firefox(options=options)
     yield browser
     logger.info("Browser launched successfully")
     browser.quit()

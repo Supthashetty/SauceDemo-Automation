@@ -4,6 +4,7 @@ from pages import login_page
 from pages.login_page import LoginPage
 import logging
 from logger import get_logger
+from selenium.common.exceptions import NoSuchElementException
 
 logger = get_logger()
 
@@ -37,13 +38,10 @@ def test_validlogin(driver, open_application, username, password, expected_resul
             logger.info("login fail")
             assert "login fail" in caplog.text
 
+
+
 def test_logger_exception(open_application):
     driver = open_application
 
-    try:
+    with pytest.raises(NoSuchElementException):
         driver.find_element(By.ID, "wrong-id")
-
-    except Exception:
-        logger.exception("Unable to locate the element")
-        raise
-
